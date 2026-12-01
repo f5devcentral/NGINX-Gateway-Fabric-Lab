@@ -50,7 +50,7 @@ local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsu
 ## Deploy Gateway API CRDs
 
 ```bash
-kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.0" | kubectl apply -f -
+kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.1" | kubectl apply -f -
 ```
 
 ## Deploy cert-manager 
@@ -301,12 +301,18 @@ Create Kubernetes secret holding the NGINX Plus license
 kubectl create secret generic nplus-license --from-file license.jwt=<nginx-one-eval.jwt> -n nginx-gateway
 ```
 
-Install NGINX Gateway Fabric through its Helm chart (set `nginx.image.tag` to the latest available NGINX Gateway Fabric version)
+Add the official NGINX Helm repository
+```bash
+helm repo add nginx-stable https://helm.nginx.com/stable
+helm repo update
+```
+
+Install NGINX Gateway Fabric through its Helm chart (set `version` and `nginx.image.tag` to the latest available NGINX Gateway Fabric version)
 ```bash
 helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
-  --set version=2.9.0 \
+  --set version=2.9.1 \
   --set nginx.image.repository=private-registry.nginx.com/nginx-gateway-fabric/nginx-plus-f5waf \
-  --set nginx.image.tag=2.9.0 \
+  --set nginx.image.tag=2.9.1 \
   --set nginx.plus=true \
   --set nginx.config.waf.enable=true \
   --set serviceAccount.imagePullSecret=nginx-plus-registry-secret \
@@ -342,14 +348,15 @@ kubectl logs -l app.kubernetes.io/instance=ngf -n nginx-gateway -c nginx-gateway
 
 Output should be similar to
 ```bash
-{"level":"info","ts":"2026-11-19T09:15:51Z","msg":"Starting the NGINX Gateway Fabric control plane","version":"2.9.0","commit":"63846d07b738dd024bc9b6c39aceaf730775a879","date":"2026-11-16T19:48:35Z","dirty":"false"}
-{"level":"info","ts":"2026-11-19T09:15:51Z","msg":"Starting manager"}
-{"level":"info","ts":"2026-11-19T09:15:51Z","logger":"controller-runtime.metrics","msg":"Starting metrics server"}
-{"level":"info","ts":"2026-11-19T09:15:51Z","logger":"controller-runtime.metrics","msg":"Serving metrics server","bindAddress":":9113","secure":false}
-{"level":"info","ts":"2026-11-19T09:15:51Z","msg":"starting server","name":"health probe","addr":"[::]:8081"}
-{"level":"info","ts":"2026-11-19T09:15:51Z","logger":"agentGRPCServer","msg":"Starting GRPC Server"}
-{"level":"info","ts":"2026-11-19T09:15:51Z","logger":"zoneSizeTicker","msg":"Zone size shrink check started","interval":30}
-{"level":"info","ts":"2026-11-19T09:15:53Z","logger":"eventLoop.eventHandler","msg":"Reconfigured control plane","batchID":2}
+{"level":"info","ts":"2026-12-01T08:46:08Z","msg":"Starting the NGINX Gateway Fabric control plane","version":"2.9.1","commit":"701a744b96f9d0aaaef5901206b96c033939aed6","date":"2026-11-20T16:31:40Z","dirty":"false"}
+{"level":"info","ts":"2026-12-01T08:46:08Z","msg":"Starting manager"}
+{"level":"info","ts":"2026-12-01T08:46:08Z","logger":"controller-runtime.metrics","msg":"Starting metrics server"}
+{"level":"info","ts":"2026-12-01T08:46:08Z","msg":"starting server","name":"health probe","addr":"[::]:8081"}
+{"level":"info","ts":"2026-12-01T08:46:08Z","logger":"controller-runtime.metrics","msg":"Serving metrics server","bindAddress":":9113","secure":false}
+{"level":"info","ts":"2026-12-01T08:46:08Z","logger":"agentGRPCServer","msg":"Starting GRPC Server"}
+{"level":"info","ts":"2026-12-01T08:46:08Z","logger":"zoneSizeTicker","msg":"Zone size shrink check started","interval":30}
+{"level":"info","ts":"2026-12-01T08:46:09Z","logger":"telemetryJob","msg":"Starting cronjob"}
+{"level":"info","ts":"2026-12-01T08:46:09Z","logger":"eventLoop.eventHandler","msg":"Reconfigured control plane","batchID":7}
 ```
 
 ## Deploy the test application
@@ -699,5 +706,5 @@ helm uninstall cert-manager -n cert-manager
 kubectl delete ns cert-manager
 
 kubectl delete -f https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml
-kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.0" | kubectl delete -f -
+kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.1" | kubectl delete -f -
 ```
