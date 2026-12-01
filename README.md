@@ -2,8 +2,6 @@
 
 This repository provides a full lab walkthrough for [NGINX Gateway Fabric](https://github.com/nginx/nginx-gateway-fabric) and several use cases.
 
-If you need a reference architecture showcasing F5 NGINX Gateway Fabric as an enterprise Zero-Trust AI Inference Gateway
-
 If you need examples of individual NGINX Gateway Fabric use cases, check the [NGINX Gateway Fabric for AI](https://github.com/f5devcentral/NGINX-Gateway-Fabric-for-AI) repository
 
 ## Overview
