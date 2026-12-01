@@ -116,15 +116,21 @@ kubectl create secret generic nplus-license --from-file license.jwt=<nginx-one-e
 
 Apply NGINX Gateway Fabric custom resources
 ```bash
-kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.0" | kubectl apply -f -
+kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.1" | kubectl apply -f -
+```
+
+Add the official NGINX Helm repository
+```bash
+helm repo add nginx-stable https://helm.nginx.com/stable
+helm repo update
 ```
 
 Install NGINX Gateway Fabric through its Helm chart
 ```bash
 helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
-  --version 2.9.0 \
+  --version 2.9.1 \
   --set nginx.image.repository=private-registry.nginx.com/nginx-gateway-fabric/nginx-plus \
-  --set nginx.image.tag=2.9.0 \
+  --set nginx.image.tag=2.9.1 \
   --set nginx.plus=true \
   --set serviceAccount.imagePullSecret=nginx-plus-registry-secret \
   --set nginx.imagePullSecret=nginx-plus-registry-secret \
@@ -635,7 +641,7 @@ kubectl delete ns external-dns
 kubectl delete ns metallb-system
 kubectl delete ns powerdns
 
-kubectl delete -f https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/v2.9.0/deploy/crds.yaml
-kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.0" | kubectl delete -f -
+kubectl delete -f https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/v2.9.1/deploy/crds.yaml
+kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.9.1" | kubectl delete -f -
 kubectl delete -f https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml
 ```
