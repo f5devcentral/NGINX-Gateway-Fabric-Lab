@@ -561,7 +561,7 @@ gateway-nginx   192.168.2.180   54s
 
 The F5 BIG-IP system should show the LTM Virtual Server correctly configured in the `k8s` user partition
 
-![BIG-IP](https://raw.githubusercontent.com/f5devcentral/NGINX-Gateway-Fabric-Lab/refs/heads/main/labs/13.gatewaylink/bigip.png)
+![BIG-IP](bigip.png)
 
 ## Application access test
 
